@@ -1,0 +1,6 @@
+{
+  "name": "مرصد السلوك الصفي",
+  "description": "مساعد ذكي للمعلم لمتابعة سلوك الطلاب داخل الفصل، وتحليل الأنماط السلوكية، وتقديم تغذية راجعة تربوية عملية، واكتشاف الطلاب المتميزين علميًا وأخلاقيًا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

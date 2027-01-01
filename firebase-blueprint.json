@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Private teacher profile document isolated to the authenticated teacher.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "demoSeeded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "A classroom owned by a specific teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "academicYear": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "name", "grade", "section", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student belonging to a teacher's classroom.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "grade": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "section": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "internalCode": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "pedagogicalNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "name", "grade", "section", "internalCode", "createdAt", "updatedAt"]
+    },
+    "BehaviorRecord": {
+      "title": "BehaviorRecord",
+      "description": "A recorded classroom negative behavior incident with pedagogical guidance.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "behaviorKey": {
+          "type": "string",
+          "enum": ["side_talk", "interrupting", "missing_tools", "non_participation", "sleeping", "playing", "laughter_disruption", "mockery", "missing_homework"]
+        },
+        "behaviorLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+        "frequency": { "type": "string", "enum": ["once", "repeated", "severe"] },
+        "note": { "type": "string", "maxLength": 1000 },
+        "recordedAtIso": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weekKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "immediateAction": { "type": "string", "maxLength": 600 },
+        "suggestedPhrase": { "type": "string", "maxLength": 400 },
+        "preventiveAction": { "type": "string", "maxLength": 600 },
+        "needsIndividualFollowUp": { "type": "boolean" },
+        "needsParentOrCounselor": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "studentId", "behaviorKey", "behaviorLabel", "severity", "frequency", "recordedAtIso", "dateKey", "weekKey", "createdAt", "updatedAt"]
+    },
+    "PositiveRecord": {
+      "title": "PositiveRecord",
+      "description": "A recorded academic or moral excellence observation for a student.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "track": { "type": "string", "enum": ["academic", "moral"] },
+        "categoryKey": {
+          "type": "string",
+          "enum": ["excellent_answers", "activity_quality", "homework_completion", "creative_thinking", "learning_initiative", "peer_academic_help", "respect_teacher", "respect_peers", "cooperation", "commitment", "responsibility", "helping_others", "honesty"]
+        },
+        "categoryLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "note": { "type": "string", "maxLength": 1000 },
+        "recordedAtIso": { "type": "string", "maxLength": 40 },
+        "dateKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "weekKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "studentId", "track", "categoryKey", "categoryLabel", "recordedAtIso", "dateKey", "weekKey", "createdAt", "updatedAt"]
+    },
+    "TeacherFeedback": {
+      "title": "TeacherFeedback",
+      "description": "Pedagogical feedback card generated for a behavior record.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "behaviorRecordId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "interpretation": { "type": "string", "maxLength": 1000 },
+        "immediateAction": { "type": "string", "maxLength": 600 },
+        "suggestedPhrase": { "type": "string", "maxLength": 500 },
+        "preventiveAction": { "type": "string", "maxLength": 600 },
+        "followUpGuidance": { "type": "string", "maxLength": 600 },
+        "parentCounselorGuidance": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "studentId", "behaviorRecordId", "interpretation", "immediateAction", "suggestedPhrase", "preventiveAction", "followUpGuidance", "parentCounselorGuidance", "createdAt"]
+    },
+    "FollowUpAction": {
+      "title": "FollowUpAction",
+      "description": "Concrete pedagogical action taken by the teacher.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "behaviorRecordId": { "type": "string", "maxLength": 128 },
+        "actionType": { "type": "string", "enum": ["in_class", "individual", "parent", "counselor", "positive_check"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "outcome": { "type": "string", "maxLength": 800 },
+        "status": { "type": "string", "enum": ["planned", "in_progress", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "studentId", "actionType", "description", "status", "createdAt", "updatedAt"]
+    },
+    "WeeklyReport": {
+      "title": "WeeklyReport",
+      "description": "Weekly behavioral and excellence summary snapshot for a classroom.",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekKey": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{4}-W[0-9]{2}$" },
+        "weekStart": { "type": "string", "maxLength": 16 },
+        "weekEnd": { "type": "string", "maxLength": 16 },
+        "totalStudents": { "type": "integer" },
+        "negativeCount": { "type": "integer" },
+        "positiveCount": { "type": "integer" },
+        "topRecognizedCount": { "type": "integer" },
+        "unrecognizedCount": { "type": "integer" },
+        "followUpCount": { "type": "integer" },
+        "improvedCount": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "classId", "weekKey", "weekStart", "weekEnd", "totalStudents", "negativeCount", "positiveCount", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Private teacher profile document keyed by Firebase Auth UID."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Classrooms owned by individual teachers."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Students assigned to classrooms owned by the teacher."
+    },
+    "/behaviorRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/BehaviorRecord" },
+      "description": "Classroom negative behavior records scoped by teacherId, classId, and studentId."
+    },
+    "/positiveRecords/{recordId}": {
+      "schema": { "$ref": "#/entities/PositiveRecord" },
+      "description": "Academic and moral excellence records scoped by teacherId, classId, and studentId."
+    },
+    "/teacherFeedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/TeacherFeedback" },
+      "description": "Stored pedagogical feedback linked to behavior records."
+    },
+    "/followUpActions/{actionId}": {
+      "schema": { "$ref": "#/entities/FollowUpAction" },
+      "description": "Follow-up actions taken by teachers for specific students."
+    },
+    "/weeklyReports/{reportId}": {
+      "schema": { "$ref": "#/entities/WeeklyReport" },
+      "description": "Saved weekly classroom summary snapshots."
+    }
+  }
+}
